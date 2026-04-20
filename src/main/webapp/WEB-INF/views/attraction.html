@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Attractions</title>
+
+</head>
+<body>
+<div class="container">
+    <div>
+        <a href="/attraction/form" class="add-btn">Thêm mới</a>
+    </div>
+
+    <div class="search-form">
+        <form th:action="@{/attraction}" method="get">
+            <input type="text" id="search" name="search" th:value="${param.search}" placeholder="Tìm kiếm theo tên hoặc địa điểm...">
+            <button type="submit">Tìm kiếm</button>
+        </form>
+    </div>
+
+    <div th:if="${attractions != null && attractions.size() > 0}">
+        <table>
+            <thead>
+            <tr>
+                <th>STT</th>
+                <th>Tên</th>
+                <th>Địa điểm</th>
+                <th>Đánh giá</th>
+                <th>Hình ảnh</th>
+                <th>Thao tác</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="attraction, iterStat : ${attractions}">
+                <td th:text="${iterStat.index + 1}"></td>
+                <td th:text="${attraction.name}"></td>
+                <td th:text="${attraction.location}"></td>
+                <td th:text="${attraction.rating}"></td>
+                <td th:text="${attraction.coverImage}"></td>
+                <td class="action-links">
+                    <a th:href="@{/attraction/form(id=${attraction.id})}" class="edit-link">Sửa</a>
+                    <a th:href="@{/attraction/delete(id=${attraction.id})}" class="delete-link" onclick="return confirm('Bạn có chắc muốn xóa không?')">Xóa</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${attractions == null || attractions.size() == 0}" class="empty-message">
+        <p>Chưa có điểm du lịch nào. <a th:href="@{/attraction/form}">Thêm điểm du lịch đầu tiên</a></p>
+    </div>
+</div>
+</body>
+</html>
